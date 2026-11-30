@@ -1,3 +1,6 @@
+AI Models Used:
+ChatGPT, Copilot
+
 Prompts:
 *(Attached airasia-hw3.zip, skills pack and airasia requirements doc)
 Based on the following instructions, apply the necessary updates based on the provided airasia-hw3.zip file and create airasia-hw4.zip. Ask any clarifying questions before proceeding:
