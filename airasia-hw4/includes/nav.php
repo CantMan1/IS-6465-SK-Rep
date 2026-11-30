@@ -5,7 +5,7 @@ function renderNavigation(): void
     echo '<nav class="site-nav" aria-label="Main navigation">';
     echo '<a href="card-list.php">Gift cards</a>';
     if ($role === 'Admin') {
-        echo '<a href="admin-profile.php">My profile</a><a href="card-add.php">Add gift card</a><a href="cust-add.php">Add customer</a>';
+        echo '<a href="card-add.php">Add gift card</a><a href="cust-add.php">Add customer</a>';
     }
     if ($role === 'Customer') {
         echo '<a href="customer-profile.php">My profile</a>';
