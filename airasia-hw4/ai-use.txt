@@ -1,0 +1,7 @@
+AI use disclosure
+
+AI assistance was used to review the HW3 project, map the AirAsia Requirements Document ERD to the existing SQLite project, and help implement authentication, authorization, customer creation, profile display, redemption transactions, and documentation.
+
+AI-generated suggestions were checked against the provided AirAsia Requirements Document. The original HW3 gift card CRUD pages, seeded gift cards, image assets, CSS, and legacy account data were retained. Test credentials use password_hash() hashes rather than plain-text passwords in the database.
+
+A key implementation decision was to allow both Admin and Customer roles to redeem gift cards because page 1 of the AirAsia Requirements Document lists both roles for the redemption use case. The ERD's USER, ACCOUNT, REDEMPTION, and GIFTCARD relationships and field names were followed.
