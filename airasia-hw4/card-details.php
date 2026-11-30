@@ -9,6 +9,9 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 if (!isset($_SESSION['gift_card_csrf_token']) || !is_string($_SESSION['gift_card_csrf_token'])) {
     $_SESSION['gift_card_csrf_token'] = bin2hex(random_bytes(32));
 }
+if (empty($_SESSION['redemption_csrf'])) {
+    $_SESSION['redemption_csrf'] = bin2hex(random_bytes(32));
+}
 
 $requestedId = $_GET['id'] ?? '1';
 if (!isValidGiftCardId($requestedId)) {
@@ -91,6 +94,11 @@ $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOT
                         Value: $<?= $escape(number_format((float) $giftCard['cardValue'], 2)) ?><br>
                         Points: <?= $escape(number_format((int) $giftCard['points'])) ?></p>
                 </div>
+                <form method="post" action="process-redemption.php">
+                    <input type="hidden" name="cardId" value="<?= $escape((string) $giftCard['cardId']) ?>">
+                    <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['redemption_csrf']) ?>">
+                    <button type="submit" class="submit-button">Redeem this card</button>
+                </form>
                 <?php if (($_SESSION['role'] ?? '') === 'Admin'): ?>
                 <div class="gift-card-detail-actions">
                     <a href="card-update.php?id=<?= $escape(rawurlencode((string) $giftCard['cardId'])) ?>">Update Gift Card</a>

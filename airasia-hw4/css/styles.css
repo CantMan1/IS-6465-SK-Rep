@@ -155,6 +155,19 @@ textarea {
     letter-spacing: -0.04em;
 }
 
+.site-header-heading .site-header-points {
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: normal;
+}
+
+.site-header-points strong {
+    color: #fff;
+    font-weight: 750;
+}
+
 .site-footer {
     padding: 21px clamp(20px, 5vw, 38px) 17px;
     border-top: 1px solid #e6edf0;
@@ -869,6 +882,26 @@ textarea:focus-visible,
     background: transparent;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+.redeemed-cards {
+    flex: 1 1 100%;
+}
+
+.redeemed-cards li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.claimed-indicator {
+    display: inline-block;
+    margin: 0 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #155b3a;
+    background: #e4f4eb;
+    font-size: 0.78rem;
+    font-weight: 700;
 }
 
 .page-card-delete .page-content {
