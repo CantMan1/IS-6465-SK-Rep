@@ -1,7 +1,175 @@
-AI use disclosure
+Prompts:
+*(Attached airasia-hw3.zip, skills pack and airasia requirements doc)
+Based on the following instructions, apply the necessary updates based on the provided airasia-hw3.zip file and create airasia-hw4.zip. Ask any clarifying questions before proceeding:
 
-AI assistance was used to review the HW3 project, map the AirAsia Requirements Document ERD to the existing SQLite project, and help implement authentication, authorization, customer creation, profile display, redemption transactions, and documentation.
+Continue using an organized project structure. Your HW4 repository should include the files from HW3 plus the new files needed for authentication, authorization, customer management, and redemption.
 
-AI-generated suggestions were checked against the provided AirAsia Requirements Document. The original HW3 gift card CRUD pages, seeded gift cards, image assets, CSS, and legacy account data were retained. Test credentials use password_hash() hashes rather than plain-text passwords in the database.
+A suggested structure is shown below.
+airasia-hw4/
+├── login.php
+├── authenticate.php
+├── logout.php
+├── card-list.php
+├── card-details.php
+├── card-add.php
+├── card-update.php
+├── card-delete.php
+├── cust-add.php
+├── customer-profile.php
+├── redeem.php
+├── process-redemption.php
+├── includes/
+│   ├── header.php
+│   ├── nav.php
+│   ├── footer.php
+│   ├── db.php
+│   ├── auth.php
+│   ├── authorization.php
+│   └── validation.php
+├── database/
+│   ├── schema.sql
+│   ├── seed.sql
+│   └── rewards.db
+├── tests/
+│   └── validation-tests.php
+├── css/
+│   └── styles.css
+├── images/
+├── README.md
+├── test-report.md
+└── ai-use.txt
+You may organize supporting files differently if the project remains clear and all required files are easy to locate.
+Part 1: Update the database and seed data
+Update your SQLite database and SQL scripts to include the required USER and REDEMPTION tables from the AirAsia Requirements Document.
 
-A key implementation decision was to allow both Admin and Customer roles to redeem gift cards because page 1 of the AirAsia Requirements Document lists both roles for the redemption use case. The ERD's USER, ACCOUNT, REDEMPTION, and GIFTCARD relationships and field names were followed.
+Use the exact required table names, column names, attributes, and relationships from the requirements document.
+
+Your database must include:
+- The existing ACCOUNT and GIFTCARD data from HW3
+- The required USER table
+- The required REDEMPTION table
+- At least one Admin user
+- At least one Customer user
+Use these accounts for grading and testing:
+Role	Username	Plain text password for testing
+Admin	bsmith	mysecret
+Customer	pjones	acrobat
+
+
+Do not store these passwords as plain text in the database. Generate and store password hashes using password_hash().
+
+Update both:
+- database/schema.sql
+- database/seed.sql
+Your seed.sql file must create the required test users with usable password hashes.
+Part 2: Login
+Create a login form in login.php.
+
+The form must include:
+- Username field
+- Password field
+- Login button
+Submit the form using POST to authenticate.php.
+
+The login process must:
+1. Find the user by username using a prepared statement.
+2. Use password_verify() to compare the submitted password with the stored password hash.
+3. Create a session only after successful authentication.
+4. Store only the values needed to identify the logged-in user and role, such as User ID, username, and role.
+5. Call session_regenerate_id(true) after successful login.
+6. Redirect the user to the appropriate starting page after login.
+7. Display a safe, general error message when login fails.
+Do not reveal whether a username or password was incorrect.
+Part 3: Session management and logout
+Protect all application pages except login.php and authenticate.php.
+
+Create reusable session protection code, such as includes/auth.php.
+
+Protected pages must:
+1. Start or access the existing session.
+2. Check whether the user is logged in.
+3. Redirect unauthenticated users to login.php.
+4. Stop protected page content from displaying after the redirect.
+Create logout.php.
+
+The logout page must:
+1. Remove session values.
+2. Destroy the session.
+3. Redirect the user to login.php.
+Do not rely only on hiding navigation links. Direct access to a protected URL must also be blocked.
+Part 4: Role based authorization
+The system uses two roles:
+- Admin
+- Customer
+Create reusable role checking code, such as includes/authorization.php.
+
+The application must enforce these permissions on the server.
+Function	Admin	Customer
+View Gift Card List and Gift Card Details	Yes	Yes
+Add Gift Cards	Yes	No
+Update Gift Cards	Yes	No
+Delete Gift Cards	Yes	No
+Add Customers	Yes	No
+View own profile and account points	No, unless required by the requirements document	Yes
+Redeem Gift Cards	No, unless required by the requirements document	Yes
+
+
+The requirements document remains the authority if it specifies a different role permission.
+
+A Customer must be denied access when manually entering the URL of an Admin only page. Hiding an Admin link in the navigation is helpful, but it is not sufficient authorization.
+
+Your navigation should display only the links appropriate for the logged-in role.
+Part 5: Add a Customer
+Create cust-add.php.
+
+This page must be accessible to Admin users only.
+
+The form must collect the customer data required by the requirements document. It must include username and password fields.
+
+The page must:
+1. Validate submitted values on the server.
+2. Confirm that the username is not already in use.
+3. Hash the password using password_hash().
+4. Insert the new customer into the required USER table using a prepared statement.
+5. Create or connect the required ACCOUNT record if required by the database design.
+6. Display a confirmation or redirect the Admin after successful creation.
+Do not display or store a customer’s plain text password after it is submitted.
+Part 6: Customer profile and account points
+Create customer-profile.php.
+
+This page must be accessible to Customer users only.
+
+The page should display the logged-in customer’s relevant account information in a read only format, including the current available reward points. Use the relationships defined in the requirements document to identify the correct customer and account.
+
+A Customer must not be able to change a URL parameter to view another customer’s profile or point balance.
+Part 7: Redeem a Gift Card
+Create the customer redemption workflow using redeem.php and process-redemption.php, or an equivalent clear organization.
+
+A Customer should be able to:
+1. View available Gift Cards.
+2. Select one Gift Card to redeem.
+3. View the Gift Card name, value, and required points.
+4. Confirm the redemption.
+5. Receive a confirmation showing the redeemed Gift Card and updated account point balance.
+A successful redemption must:
+1. Identify the logged-in Customer from the session.
+2. Retrieve the selected Gift Card safely.
+3. Confirm that the Gift Card exists.
+4. Confirm that the Customer has enough available points.
+5. Insert a new record into the REDEMPTION table.
+6. Deduct the required points from the related ACCOUNT record.
+7. Commit both database changes only if both actions succeed.
+Use a PDO transaction for the Redemption insert and the ACCOUNT point deduction.
+
+If any step fails, roll back the transaction. The application must not deduct points unless the Redemption record is also created.
+
+If the Customer has insufficient points:
+- Display a helpful error message.
+- Do not create a REDEMPTION record.
+- Do not deduct points.
+
+find all instances of "password_verify" in airasia_hw4
+update the header for the site so that the admin account has the "My Profile" page like the general user accounts do. This page should display admin-specific information and should only be accessible to admin accounts.
+can you apply css styling to the "Access Denied" page
+can you undo the prompt in quotes? The admin should no longer have a "My Profile" page. "update the header for the site so that the admin account has the "My Profile" page like the general user accounts do. This page should display admin-specific information and should only be accessible to admin accounts."
+
