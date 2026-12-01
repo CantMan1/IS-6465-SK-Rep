@@ -1,16 +1,18 @@
-# HW4 Test Report
+**Part9
+"Table" Layout: Test ID - Test - Test steps and input - Expected result - Actual result - Pass/Fail 
 
-| Test ID | Test | Steps / input | Actual result | Status |
-|---|---|---|---|---|
-| T01 | Existing validation suite | Run `php tests/validation-tests.php`. | All 7 validation checks printed PASS; 0 failed. | PASS |
-| T02 | PHP syntax | Run `php -l` against every PHP file. | All 20 PHP files passed syntax checks. | PASS |
-| T03 | Fresh schema and seed | Execute `schema.sql` and `seed.sql` against a new SQLite database; inspect tables and seed counts. | Required four tables created; 7 users/accounts and 20 gift cards seeded. | PASS |
-| T04 | Required test credentials | Inspect `bsmith` and `pjones` rows and run PHP `password_verify()` against the stored hashes. | Roles and names are correct; both supplied passwords verify against hashes. | PASS |
-| T05 | Preserve HW3 data | Inspect the committed `rewards.db`. | All 20 gift cards and the five original account balances (2,500; 1,800; 3,200; 950; 4,100) remain present. | PASS |
-| T06 | Successful redemption transaction | In an isolated test database, redeem the first seeded card using the customer account. | Points decrease by the card cost and one REDEMPTION row is inserted. | PASS |
-| T07 | Insufficient-points behavior | Attempt a redemption using the Admin account with its default zero points. | No points are deducted and no additional REDEMPTION row is created. | PASS |
-| T08 | Database test harness | Run `python tests/database-tests.py`. | All schema, seed, successful redemption, and insufficient-points checks printed PASS. | PASS |
+T09 - Admin Login - Enter bsmith for username and mysecret for password - Admin can log in with bsmith and mysecret - Admin can log in with bsmith and mysecret - Pass
 
-## Environment limitation
+T10 - Customer Login - Enter pjones for the username and acrobat for password - Customer can log in with pjones and acrobat - Customer can log in with pjones and acrobat - Pass
 
-The available PHP CLI has no PDO SQLite driver (`could not find driver`). Therefore, the PHP pages could not be exercised through a live PHP-to-SQLite web request in this environment. PHP syntax, the PHP validation suite, SQLite schema/seed behavior, transaction outcomes, and password hash verification were tested independently. Run the application in a PHP environment with `pdo_sqlite` enabled for end-to-end browser testing.
+T11 - Invalid login - Enter login credeentials for an account that doesnt exist/incorrect credentials for an account that does exist - Login fails safely with an incorrect username or password - Login fails safely with an incorrect username or password - Pass
+
+T12 - Unathenticated Page Access - Logged in, copied valid page link, logged out, pasted valid page link in URL - A user who is not logged in is redirected to login.php - A user who is not logged in is redirected to login.php - Pass
+
+T13 - Customer attempts Admin page access - Logged into admin account, copied valid admin-only page link, logged out of admin, logged into user, pasted admin-only link into URL - The Customer is denied access to an Admin only page - The Customer is denied access to an Admin only page - Pass
+
+T14 - Add customer - Filled the "add customer" page as an admin and clicked "add customer" - Admin creates a new customer and the stored password is hashed - Admin creates a new customer and the stored password is hashed - Pass
+
+T15 - Successful redemption - Redeemed a gift card worth 2000 points while having a balance of 4000 points - A REDEMPTION record is created and the Customer’s points decrease by the required amount - A REDEMPTION record is created and the Customer’s points decrease by the required amount - Pass
+
+T16 - Insufficient Point Redemption - Attempted to redeem a gift card with a cost higher than the amount of points in the user's balance - No REDEMPTION record is created and the Customer’s points do not change - No REDEMPTION record is created and the Customer’s points do not change - Pass
