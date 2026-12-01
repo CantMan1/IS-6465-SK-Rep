@@ -10,7 +10,9 @@ Update a Gift Card - 'card-update.php' - 'GIFTCARD' - Tested an update in isolat
 
 Delete a Gift Card - 'card-details.php', 'card-delete.php' - 'GIFTCARD' - Tested deletion in isolated SQLite, confirmed the deleted card was removed, and checked the success confirmation path.
 
-**Part8
+
+**Part8**Unsure what the requirment was for this section, but verified that all use cases were implmented and are functioning correctly. 
+
 Log into the system - login.php, authenticate.php - USER - Successfully logged in with the required Admin and Customer accounts
 
 Log out of the system - logout.php - Session only - User is returned to the Login page and cannot reopen a protected page
@@ -20,6 +22,3 @@ Add a new customer - cust-add.php - USER - New customer can be created with a ha
 View customer profile and points - customer-profile.php - USER, ACCOUNT - Customer sees only their own account information
 
 Redeem a gift card - redeem.php, process-redemption.php - ACCOUNT, GIFTCARD, REDEMPTION - Successful redemption inserts a record and reduces points
-
-**Unsure what the requirment was for this section, but verified that all use cases were implmented and are functioning correctly. 
-
