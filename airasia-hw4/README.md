@@ -1,25 +1,25 @@
-# AirAsia Rewards HW4
+"Table" Layout:  Use case - PHP page or pages - Database table(s) - Test evidence 
 
-## Setup
-1. Use PHP 8 with PDO SQLite enabled.
-2. Ensure `database/rewards.db` is writable by the PHP process.
-3. Open `login.php` through a PHP-enabled web server.
-4. To create a fresh database, run `database/schema.sql` followed by `database/seed.sql` using SQLite. The committed `database/rewards.db` is already initialized.
+View a Dynamic List of Gift Cards - 'card-list.php' - 'GIFTCARD' - Rendered the page and confirmed all 20 seeded gift cards appeared in the list.
 
-## Test logins
-- Admin: `bsmith` / `mysecret` (Bob Smith, 0 points)
-- Customer: `pjones` / `acrobat` (Peter Jones, 5,000 points)
+View Dynamic Details of One Gift Card - 'card-details.php' - 'GIFTCARD' - Rendered 'card-details.php?id=1' and confirmed the selected card's category appeared in its details.
 
-Passwords are stored as `password_hash()` hashes. The five legacy HW3 demo users and their account balances are retained; they are not login test accounts.
+Add a Gift Card - 'card-add.php' - 'GIFTCARD' - Tested valid and invalid submissions in isolated SQLite checks, confirmed a valid card appeared in the list and invalid input was rejected.
 
-## Roles
-Both Admin and Customer can view gift cards and redeem them. Admin can add, update, and delete gift cards and create customers. Customer can view only their own profile and point balance. Protected pages enforce access on the server, not only in navigation.
+Update a Gift Card - 'card-update.php' - 'GIFTCARD' - Tested an update in isolated SQLite and confirmed the changed details appeared in the list. Invalid input was rejected.
 
-## Database
-The schema follows the AirAsia Requirements Document ERD and field names: `USER(userId,userName,password,firstName,lastName,role)`, `ACCOUNT(accountId,userId,accountType,points)`, `GIFTCARD(cardId,cardName,cardType,cardValue,points)`, and `REDEMPTION(redeemId,date,pointsRedeemed,accountId,cardId)`. The HW3 `GIFTCARD.description` field is retained as an extension used by the existing UI.
+Delete a Gift Card - 'card-details.php', 'card-delete.php' - 'GIFTCARD' - Tested deletion in isolated SQLite, confirmed the deleted card was removed, and checked the success confirmation path.
 
-## Redemption
-`process-redemption.php` checks the authenticated user, gift card, and available points. It inserts a redemption record and deducts points in one PDO transaction; any failure rolls the transaction back.
+**Part8
+Log into the system - login.php, authenticate.php - USER - Successfully logged in with the required Admin and Customer accounts
 
-## Validation tests
-Run `php tests/validation-tests.php`. Also review `test-report.md` for the checks that could be executed in this environment.
+Log out of the system - logout.php - Session only - User is returned to the Login page and cannot reopen a protected page
+
+Add a new customer - cust-add.php - USER - New customer can be created with a hashed password
+
+View customer profile and points - customer-profile.php - USER, ACCOUNT - Customer sees only their own account information
+
+Redeem a gift card - redeem.php, process-redemption.php - ACCOUNT, GIFTCARD, REDEMPTION - Successful redemption inserts a record and reduces points
+
+**Unsure what the requirment was for this section, but verified that all use cases were implmented and are functioning correctly. 
+
