@@ -175,4 +175,25 @@ find all instances of "password_verify" in airasia_hw4
 update the header for the site so that the admin account has the "My Profile" page like the general user accounts do. This page should display admin-specific information and should only be accessible to admin accounts.
 can you apply css styling to the "Access Denied" page
 can you undo the prompt in quotes? The admin should no longer have a "My Profile" page. "update the header for the site so that the admin account has the "My Profile" page like the general user accounts do. This page should display admin-specific information and should only be accessible to admin accounts."
+Add a "redeem" button to card-details.php that automatically redeems the card, redirects the user to redeem.php, and displays the redemption confirmation message that is already added to redeem.php. redeem.php should show a list of cards that the user has already redeemed
+Add the user's total point balance to header.php
+update redeem.php to accurately reflect the gift cards the user has already redeemed
+for redeem.php, remove the list of claimable gift cards and only leave the list of cards the user has already redeemed
+for each gift card the user has redeemed on redeem.php, provide a link back to that card's decription page but provide some kind of indicator that this card has been claimed 
+give user pjones 100000 points
+
+
+Brief Explanation of how AI supported my work:
+Based on provided documentation and a list of assignment instructions, AI successfully integrated most of the requirements needed for HW4. 
+With techniques used in Lab8, I was able to direct the AI into developing the foundation for most of the functionalities requested in HW4.
+Once the base was created, I was able to use the built-in copilot coding assistant to fine-tune and tweak the rest of the required functionaltities, as well as verify that the remaining functions were added appropriately initially. 
+
+One AI suggestion you tested, revised, or rejected:
+The first bulk-prompt (similar to what we learned in Lab8) generated a separate gift card list within redeem.php. 
+I had to tweak this page so that it only displayed a list of cards that the user had already claimed, as well as the ability to review those cards' details from redeem.php.
+
+A brief explanation of how you verified authentication, authorization, and redemption behavior
+I verified authentication by logging in with the required admin and austomer accounts while confirming that invalid credentials failed safely and prevent login. I also confirmed that logging out prevented access to protected pages. 
+I verified authorization by logging in as pjones and attempting to open an admin-only page by injecting the admin-only link in the URL, which returned the expected access-denied result. 
+I verified redemption through browser tests and the isolated database test script. A successful redemption deducted the card cost and created a REDEMPTION record, while an insufficient-points attempt created no record and left the points unchanged. 
 
